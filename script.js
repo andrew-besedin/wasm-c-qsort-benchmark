@@ -37,4 +37,9 @@ async function getAverageTime(repeatTimes) {
     return measures.at(Math.floor(measures.length / 2));
 }
 
-document.getElementById('result').innerText = (`Speed: ${await getAverageTime(10)} ms`);
+try {
+    document.getElementById('result').innerText = (`Speed: ${await getAverageTime(10)} ms`);
+} catch (err) {
+    document.getElementById('result').innerText = (`Error. Go to console to get err msg.`);
+    throw err;
+}
