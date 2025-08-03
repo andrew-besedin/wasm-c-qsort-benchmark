@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASM C test</title>
+</head>
+<body>
+<!-- <script>
+    var Module = {
+        onRuntimeInitialized: function() {
+            console.log('Module', Module); // foobar was exported
+        }
+    }
+</script> -->
+<script id="ws_instantiate_code">
+var Module = {};
+
+
+    // function instantiate(bytes, imports) {
+    //     return WebAssembly.compile(bytes).then(
+    //         (m) => new WebAssembly.Instance(m, imports)
+    //     );
+    // }
+    instantiatePromise = new Promise((res) => {
+        Module.onRuntimeInitialized = function() {
+            res();
+        };
+    });
+ 
+
+</script>
+<script src="./build/quicksortInt.js"></script>
+<script src="script.js" type="module"></script>
+<p id="result">Calculating...</p>
+</body>
+</html>
