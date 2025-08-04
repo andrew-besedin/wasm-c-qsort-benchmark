@@ -21,7 +21,7 @@ async function getAverageTime(repeatTimes) {
         quicksortInt(pointer, 0, numbers.length - 1);
         const end = performance.now();
 
-        numbers.set(HEAP32.subarray(offset, offset + end + 1));
+        numbers.set(HEAP32.subarray(offset, offset + numbers.length));
         Module._free(pointer);
 
         // i = -1 for warmup
